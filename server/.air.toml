@@ -1,0 +1,17 @@
+root = "."
+
+# Put tmp directory at project root (/app/tmp inside container),
+# not inside the server directory.
+tmp_dir = "../tmp"
+
+[build]
+  cmd = "CGO_ENABLED=0 GOOS=linux go build -o ../tmp/mangiare-server ."
+  bin = "../tmp/mangiare-server"
+  delay = 1000
+
+[log]
+  time = false
+
+[misc]
+  clean_on_exit = true
+
